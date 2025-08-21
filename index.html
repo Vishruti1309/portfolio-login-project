@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Register</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #c7f2e3;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      height: 500px;
+      /* width: 100%; */
+      width: 850px;
+      max-width: 900px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    /* Left Login Form */
+    .form-container {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .form-container input {
+      margin: 10px 0;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .form-container button {
+      margin-top: 20px;
+      padding: 14px;
+      border: none;
+      background: #3AB397;
+      color: white;
+      border-radius: 9px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .form-container button:hover {
+      background: #2c8c72;
+    }
+
+    .form-container a {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #3AB397;
+      text-decoration: none;
+    }
+
+    /* Right Welcome Panel */
+    .welcome-container {
+      flex: 1;
+      background: #3AB397;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .welcome-container h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .welcome-container p {
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    .welcome-container button {
+      background: white;
+      color: #3AB397;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .welcome-container button:hover {
+      background: #ddd;
+    }
+
+    /* 🔹 Mobile Responsive */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        max-width: 100%;
+      }
+
+      .form-container, 
+      .welcome-container {
+        width: 100%;
+        padding: 30px 20px;
+      }
+
+      .form-container h2,
+      .welcome-container h2 {
+        font-size: 22px;
+      }
+
+      .welcome-container {
+        border-top: 2px solid rgba(255,255,255,0.3);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .form-container h2,
+      .welcome-container h2 {
+        font-size: 20px;
+      }
+      .form-container input, 
+      .form-container button,
+      .welcome-container button {
+        font-size: 14px;
+        padding: 12px;
+      }
+    }
+  </style>
+  
+</head>
+<body>
+
+  <div class="container">
+    <!-- Left Side: Login Form -->
+    <div class="form-container">
+      <h2>Login</h2>
+      <input type="email" placeholder="Email" id="email">
+      <input type="password" placeholder="Password" id="password">
+      <a href="#">Forgot Password</a>
+      <button id="submit" onclick="login()">Submit</button>
+    </div>
+
+    <!-- Right Side: Welcome Panel -->
+    <div class="welcome-container">
+      <h2>Welcome!</h2>
+      <p>Register to get started</p>
+      <button onclick="register()">Register</button>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+
+      if (email === "" || password === "") {
+        alert("Please enter your email and password");
+      } 
+      else if (email === "mistryvishruti732@gmail.com" && password === "vishruti") {
+        window.location.href = "webpage_webtech.html";
+      } 
+      else {
+        alert("Invalid email or password");
+      }
+    }
+
+    function register() {
+      window.location.href = "register.html";
+    }
+  </script>
+
+</body>
+</html>

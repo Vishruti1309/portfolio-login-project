@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #A8E6CF;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .container {
+      position: relative;
+      width: 850px;
+      max-width: 100%;
+      min-height: 500px;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Left welcome section */
+    .welcome-container {
+      width: 50%;
+      background: #3AB397;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .welcome-container h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .welcome-container p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-container button {
+      padding: 14px 28px;
+      background: white;
+      color: #3AB397;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .welcome-container button:hover,
+    .welcome-container button:active {
+      background: #eee;
+    }
+
+    /* Right register form section */
+    .form-container {
+      width: 50%;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #333;
+    }
+
+      .form-container input {
+      margin: 10px 0;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .form-container button {
+      margin-top: 20px;
+      padding: 14px;
+      background: #3AB397;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form-container button:hover,
+    .form-container button:active {
+      background: #2c8c74;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        max-width: 100%;
+      }
+
+      .form-container, 
+      .welcome-container {
+        width: 100%;
+        padding: 30px 20px;
+      }
+
+      .form-container h2,
+      .welcome-container h2 {
+        font-size: 22px;
+      }
+
+      .welcome-container {
+        border-top: 2px solid rgba(255,255,255,0.3);
+      }
+    }
+
+     @media (max-width: 480px) {
+      .form-container h2,
+      .welcome-container h2 {
+        font-size: 20px;
+      }
+      .form-container input, 
+      .form-container button,
+      .welcome-container button {
+        font-size: 14px;
+        padding: 12px;
+      }
+    }
+     * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Welcome Section (Left) -->
+    <div class="welcome-container">
+      <h2>Welcome!</h2>
+      <p>Log in to continue</p>
+      <button onclick="window.location.href='index.html'">Login</button>
+    </div>
+
+    <!-- Register Form (Right) -->
+    <div class="form-container">
+      <h2>Create Account</h2>
+      <input id="name" type="text" placeholder="Full Name">
+      <input type="email" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Password">
+      <input type="password" id="confirmPassword" placeholder="Confirm Password">
+      <button onclick="register()">REGISTER</button>
+    </div>
+  </div>
+
+<script>
+  function register() {
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+    // Basic validation
+    if (name === "" || email === "" || password === "" || confirmPassword === "") {
+      alert("Please fill out all fields");
+      return;
+    }
+
+    // Email validation (simple regex)
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+      alert("Please enter a valid email");
+      return;
+    }
+
+    // Password check
+    if (password.length < 6) {
+      alert("Password must be at least 6 characters");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    // Success
+    alert("Registration successful, Welcome, " + name + "!");
+    
+    // Redirect after success
+    window.location.href = "webpage_webtech.html";
+  }
+</script>
+
+</body>
+</html>
